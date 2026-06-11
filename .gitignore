@@ -1,0 +1,17 @@
+# Rust build artifacts
+target/
+template/target/
+template/host/target/
+template/guest/target/
+
+# Compiled WebAssembly binaries
+*.wasm
+template/host/app.wasm
+template/app.wasm
+
+# Node.js dependencies
+node_modules/
+
+# OS specific files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WASABI - High-Performance Binary IPC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <h1>WASABI <span class="badge">v0.1.0</span></h1>
+      </div>
+      <p class="subtitle">WASI + WebView Application Shell Interface • Zero-JSON Binary IPC</p>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="app-content">
+      <!-- Sidebar Controls -->
+      <section class="control-panel">
+        <div class="panel-card">
+          <h2>Controls</h2>
+          
+          <div class="control-group">
+            <label for="filter-select">Apply Filter</label>
+            <select id="filter-select">
+              <option value="0">Greyscale</option>
+              <option value="1">Brightness</option>
+              <option value="2">Invert Colors</option>
+              <option value="3">Threshold (B&W)</option>
+              <option value="4">Sepia Tone</option>
+            </select>
+          </div>
+
+          <div class="control-group" id="param-group">
+            <label for="filter-param" id="param-label">Parameter Value: <span id="param-val">0</span></label>
+            <input type="range" id="filter-param" min="-100" max="100" value="0" step="1">
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Image Source</h2>
+          <div class="button-group">
+            <button id="btn-generate" class="btn btn-secondary">Generate Grid Pattern</button>
+            <button id="btn-generate-gradient" class="btn btn-secondary">Generate Gradient</button>
+          </div>
+          <div class="file-upload-wrapper">
+            <label for="image-upload" class="btn btn-primary file-label">
+              <span>📤 Upload Custom Image</span>
+            </label>
+            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+          </div>
+        </div>
+
+        <div class="panel-card stats-card">
+          <h2>Performance Stats</h2>
+          <div class="stat-row">
+            <span class="stat-label">IPC Latency (Roundtrip):</span>
+            <span class="stat-value" id="stat-ipc">0.00 ms</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Image Resolution:</span>
+            <span class="stat-value" id="stat-resolution">0 x 0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Payload Size:</span>
+            <span class="stat-value" id="stat-payload">0.00 MB</span>
+          </div>
+          
+          <div class="divider"></div>
+          
+          <button id="btn-benchmark" class="btn btn-accent btn-block">🚀 Run Speed Test (100 runs)</button>
+          <div id="benchmark-results" class="benchmark-results hidden">
+            <div class="stat-row">
+              <span class="stat-label">Average IPC:</span>
+              <span class="stat-value accent-text" id="bench-avg">0.00 ms</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Throughput:</span>
+              <span class="stat-value accent-text" id="bench-throughput">0.00 MB/s</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Viewports -->
+      <section class="display-panel">
+        <div class="viewport">
+          <div class="viewport-header">Original (HTML5 Canvas)</div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas-original"></canvas>
+          </div>
+        </div>
+
+        <div class="viewport">
+          <div class="viewport-header">Processed (Wasmtime Backend via custom protocol)</div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas-processed"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer / Tech Spec -->
+    <footer class="app-footer">
+      <div class="tech-spec">
+        <span><strong>Window:</strong> tao</span>
+        <span><strong>Webview:</strong> wry (app:// protocol)</span>
+        <span><strong>Backend:</strong> wasmtime (Wasm core module)</span>
+        <span><strong>Data Flow:</strong> ArrayBuffer &rarr; custom protocol &rarr; host Rust &rarr; WASM Linear Memory</span>
+      </div>
+    </footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

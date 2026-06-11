@@ -1,0 +1,22 @@
+{
+  "name": "create-wasabi-app",
+  "version": "0.1.0",
+  "description": "CLI boilerplate generator for WASABI high-performance desktop apps",
+  "main": "index.js",
+  "bin": {
+    "create-wasabi-app": "./index.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": [
+    "wasabi",
+    "wasm",
+    "wasi",
+    "wry",
+    "tao",
+    "rust",
+    "boilerplate"
+  ],
+  "license": "MIT"
+}
